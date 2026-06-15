@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "app"
+		},
+		{
+			"path": "web"
+		},
+		{
+			"path": "crawler"
+		}
+	],
+	"settings": {}
+}
