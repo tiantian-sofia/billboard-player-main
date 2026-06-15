@@ -3,12 +3,12 @@ import React from 'react';
 import {COLORS, STATUSBAR_HEIGHT} from '../../constants/styles';
 import Typography from '../../components/Typography';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {DrawerActions} from '@react-navigation/native';
 import BorderlessButton from '../../components/BorderlessButton';
 import useNavigation from '../../hooks/useNavigation';
 
 const HomeScreenHeader = () => {
-  // @ts-ignore
-  const {openDrawer, navigate} = useNavigation();
+  const {navigate, dispatch} = useNavigation();
 
   return (
     <View style={styles.container}>
@@ -20,7 +20,7 @@ const HomeScreenHeader = () => {
         >
           <Icon size={24} color={COLORS.white} name="heart-multiple-outline" />
         </BorderlessButton>
-        <BorderlessButton onPress={openDrawer} style={styles.button}>
+        <BorderlessButton onPress={() => dispatch(DrawerActions.openDrawer())} style={styles.button}>
           <Icon size={24} color={COLORS.white} name="menu" />
         </BorderlessButton>
       </View>
