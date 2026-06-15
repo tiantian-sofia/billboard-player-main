@@ -8,13 +8,14 @@ import PlaylistItem from './PlaylistItem';
 const PlaylistScreen = () => {
   const {playlist} = useContext(PlaylistContext);
   const [index, setIndex] = useState(0);
+  const safeIndex = playlist.length > 0 ? Math.min(index, playlist.length - 1) : 0;
 
   return (
     <View>
       <BaseHeader title="Playlist" />
-      {playlist.length && (
+      {playlist.length > 0 && (
         <Player
-          videoId={playlist[index].youtube_id}
+          videoId={playlist[safeIndex].youtube_id}
           onEnded={() => setIndex(idx => (idx + 1) % playlist.length)}
         />
       )}
@@ -25,7 +26,7 @@ const PlaylistScreen = () => {
         renderItem={({item, index: _index}) => (
           <PlaylistItem
             data={item}
-            isFocused={index === _index}
+            isFocused={safeIndex === _index}
             onPress={() => setIndex(_index)}
           />
         )}
