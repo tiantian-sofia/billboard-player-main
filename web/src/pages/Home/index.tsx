@@ -66,7 +66,7 @@ const Home = () => {
   return (
     <Container>
       <HomeHeader />
-      {data.length && (
+      {data.length > 0 && (
         <ContentContainer>
           <YoutubeContainer>
             <Youtube

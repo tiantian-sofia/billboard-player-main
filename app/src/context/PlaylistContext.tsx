@@ -20,13 +20,14 @@ const PlaylistProvider: React.FC = ({children}) => {
 
   const toggle = useCallback(
     (data: TrackData) => {
-      if (playlist.find(_data => trackDataCompare(_data, data))) {
-        setPlaylist(playlist.filter(_data => !trackDataCompare(_data, data)));
-      } else {
-        setPlaylist([data, ...playlist]);
-      }
+      setPlaylist(prev => {
+        if (prev.find(_data => trackDataCompare(_data, data))) {
+          return prev.filter(_data => !trackDataCompare(_data, data));
+        }
+        return [data, ...prev];
+      });
     },
-    [playlist, setPlaylist],
+    [setPlaylist],
   );
 
   const contextValue = useMemo<PlaylistContextType>(
